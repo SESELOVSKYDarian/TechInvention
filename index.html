@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iron Man</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header id="navbar" class="navbar">
+      <nav class="nav-inner">
+        <img src="iron-man-icon-seeklogo.png" alt="Iron Man" class="brand" />
+        <a href="#top" class="nav-link active">Inicio</a>
+        <a href="#proyecto" class="nav-link">Proyecto</a>
+        <a href="#jarvis" class="nav-link">Jarvis</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="top" aria-label="Inicio">
+      <video
+        id="ironVideo"
+        src="cascoironman.mp4"
+        autoplay
+        muted
+        playsinline
+      ></video>
+      <button class="scroll-down" aria-label="Bajar" data-scroll="#proyecto">
+        &#x25BC;
+      </button>
+    </section>
+
+    <!-- CÓMO HICIMOS EL PROYECTO -->
+    <section id="proyecto" class="project">
+      <div class="container">
+        <h2 class="title">Cómo hicimos el proyecto</h2>
+
+        <!-- Paso 1 -->
+        <article class="step">
+          <div class="col image from-left">
+            <img src="impresion3d.jpg" alt="Piezas del casco impresas en 3D" />
+          </div>
+          <div class="col text from-right">
+            <h3>Impresión 3D y dimensionado</h3>
+            <p>
+              Usamos el anillo de “Sizing” del PDF para ajustar escala. Luego
+              imprimimos Dome, Face, Jaw, Cheeks y Visor. Esto nos dio todas las
+              partes base del casco MK3 listas para el post-proceso.
+            </p>
+          </div>
+        </article>
+
+        <!-- Paso 2 (alternado) -->
+        <article class="step reverse">
+          <div class="col image from-right">
+            <img
+              src="pintura.jpg"
+              alt="Lijado, imprimación y pintura del casco"
+            />
+          </div>
+          <div class="col text from-left">
+            <h3>Acabado y pintura</h3>
+            <p>
+              Lijamos, masillamos y aplicamos primer. Terminamos con el
+              dorado/rojo característico y barniz para brillo tipo automotriz.
+            </p>
+          </div>
+        </article>
+
+        <!-- Paso 3 -->
+        <article class="step">
+          <div class="col image from-left">
+            <img src="ensamble.jpg" alt="Ensamblado y alineación del visor" />
+          </div>
+          <div class="col text from-right">
+            <h3>Ensamblado</h3>
+            <p>
+              Ensamblaje en seco con tornillos para alinear. Luego pegado
+              definitivo y refuerzos internos, cuidando la cinemática del visor.
+            </p>
+          </div>
+        </article>
+
+        <!-- Paso 4 (alternado) -->
+        <article class="step reverse">
+          <div class="col image from-right">
+            <img src="wiring.jpg" alt="Cableado con servos y leds" />
+          </div>
+          <div class="col text from-left">
+            <h3>Electrónica</h3>
+            <p>
+              Integramos Arduino Nano Every, servos ES08MA, potenciómetro para
+              brillo de ojos y pulsador de apertura. El soporte de batería va en
+              Dome_04 según el PDF.
+            </p>
+          </div>
+        </article>
+
+        <!-- Paso 5 -->
+        <article class="step">
+          <div class="col image from-left">
+            <img src="arduino.jpg" alt="Arduino con ServoEasing" />
+          </div>
+          <div class="col text from-right">
+            <h3>Control del visor</h3>
+            <p>
+              Con la librería <code>ServoEasing</code> logramos movimientos
+              suaves del visor y la rampa de encendido de los ojos LED al
+              cerrar, tal como indican las instrucciones.
+            </p>
+          </div>
+        </article>
+
+        <!-- Paso 6 (alternado) -->
+        <article class="step reverse">
+          <div class="col image from-right">
+            <img src="ojos-led.jpg" alt="Ojos LED regulables" />
+          </div>
+          <div class="col text from-left">
+            <h3>Ojos LED regulables</h3>
+            <p>
+              El potenciómetro en A0 mapea el brillo (PWM). El botón de acción
+              alterna abrir/cerrar y activa la secuencia de intensidades.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- JARVIS -->
+    <section id="jarvis" class="jarvis" aria-label="Jarvis Asistente de IA">
+      <!-- HUD layers -->
+      <div class="hud-grid"></div>
+      <div class="hud-aurora"></div>
+      <div class="hud-scan"></div>
+      <div class="hud-ring"></div>
+      <div class="hud-particles" id="particles"></div>
+
+      <div class="container">
+        <h2 class="title jarvis-title">Jarvis — Asistente de IA</h2>
+
+        <!-- Intro top panel -->
+        <div class="jarvis-hero">
+          <div class="badge">ONLINE</div>
+          <p class="tagline" id="typeLine" aria-live="polite">
+            Asistente por voz • LLM local • Control total de PC
+          </p>
+          <div class="cta-row">
+            <a href="#!" class="cta cta-primary">Probar: “Abrir Instagram”</a>
+            <a href="#!" class="cta cta-ghost">Poner “Back in Black”</a>
+          </div>
+        </div>
+
+        <!-- Content grid -->
+        <div class="jarvis-grid">
+          <div class="jarvis-text from-left">
+            <p class="lead">
+              Construimos un asistente tipo J.A.R.V.I.S. en Python: escucha tu
+              voz, <strong>transcribe</strong>, consulta una
+              <strong>IA local de Ollama</strong> y te responde con
+              <strong>voz sintetizada</strong>. Además puede
+              <strong>controlar la PC</strong> (abrir Instagram, reproducir una
+              canción específica, lanzar apps).
+            </p>
+
+            <div class="feature-cards">
+              <article class="fcard">
+                <h3>🎤 STT</h3>
+                <p>
+                  Wake word + transcripción continua. Configurable con motores
+                  locales u online.
+                </p>
+              </article>
+              <article class="fcard">
+                <h3>🧠 Ollama</h3>
+                <p>
+                  Modelos locales (ej. <code>llama3</code>) para privacidad y
+                  baja latencia.
+                </p>
+              </article>
+              <article class="fcard">
+                <h3>🔊 TTS</h3>
+                <p>
+                  Respuestas con voz natural. Control de timbre, velocidad y
+                  volumen.
+                </p>
+              </article>
+              <article class="fcard">
+                <h3>⌨️ Automations</h3>
+                <p>
+                  Comandos de sistema: abrir apps/sitios, teclas, ventanas y
+                  flujos.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <div class="jarvis-media from-right">
+            <div class="hud-card" id="parallax">
+              <img src="jarvis-ui.jpg" alt="Interfaz estilo HUD de Jarvis" />
+              <div class="eq" aria-hidden="true">
+                <span></span><span></span><span></span><span></span
+                ><span></span> <span></span><span></span><span></span
+                ><span></span><span></span>
+              </div>
+              <div class="stat">
+                <div>Latency</div>
+                <b id="statLatency">12</b><small>ms</small>
+              </div>
+              <div class="stat stat-right">
+                <div>Uptime</div>
+                <b id="statUptime">99.9</b><small>%</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deep features -->
+        <div class="deep-feats">
+          <div class="df from-left">
+            <h4>Pipeline</h4>
+            <p>
+              Audio → <b>STT</b> → <b>Prompt</b> → <b>Ollama</b> → <b>TTS</b> →
+              Acciones en PC (Python).
+            </p>
+          </div>
+          <div class="df from-right">
+            <h4>Modular</h4>
+            <p>
+              Cambiás STT/TTS/LLM sin tocar el resto. Funciona local/offline con
+              modelos embebidos.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>
