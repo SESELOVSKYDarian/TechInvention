@@ -514,3 +514,20 @@ h1 {
 .brand {
   letter-spacing: 0.6px;
 }
+
+/* Igualar tamaño de imágenes y video en la galería */
+.proceso figure {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.proceso img,
+.proceso video {
+  width: 100%;
+  /* elegí el aspecto que prefieras, 16/9 suele quedar bien */
+  aspect-ratio: 9 / 9;
+  height: auto; /* el alto se calcula por el aspect-ratio */
+  object-fit: cover; /* recorta para llenar sin deformar */
+  border-radius: 12px; /* mismo radio que tus imágenes */
+  display: block;
+}
